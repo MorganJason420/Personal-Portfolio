@@ -3286,3 +3286,12 @@ body.menu-open .mobile-menu a {
     display: none;
   }
 }
+
+/* letter badge for tools without a devicon (GLPI, Coolify…) */
+.tech-monogram {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.04em;
+  color: #24214b;
+}

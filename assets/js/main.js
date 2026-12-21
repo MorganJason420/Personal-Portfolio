@@ -264,8 +264,15 @@ function renderTech() {
 function techItems(list) {
   return list
     .map((t, i) => {
-      const [label, path] = t.split(":");
-      return `<div class="tech-item" style="--i:${i}"><div class="tech-icon"><img src="${DEVICON(path)}" alt="" loading="lazy"></div><span class="tech-label">${esc(label)}</span></div>`;
+      const cut = t.indexOf(":");
+      const label = t.slice(0, cut);
+      const path = t.slice(cut + 1);
+      const iconHtml = path.startsWith("si:")
+        ? `<img src="https://cdn.simpleicons.org/${esc(path.slice(3))}" alt="" loading="lazy">`
+        : path.includes("/")
+        ? `<img src="${DEVICON(path)}" alt="" loading="lazy">`
+        : `<span class="tech-monogram" aria-hidden="true">${esc(path)}</span>`;
+      return `<div class="tech-item" style="--i:${i}"><div class="tech-icon">${iconHtml}</div><span class="tech-label">${esc(label)}</span></div>`;
     })
     .join("");
 }

@@ -222,7 +222,9 @@ const ARTICLES = [
 /* -------------------------------------------------------------------------
    EXPERIENCE (newest first)
    icon: a Material Symbols name (https://fonts.google.com/icons)
-   tech: devicon names (https://devicon.dev) — "label:icon-path"
+   tech: devicon names (https://devicon.dev) — "label:icon-path".
+         Simple Icons logo (https://simpleicons.org): "Coolify:si:coolify".
+         No icon at all? Use one or two letters: "GLPI:GL" shows a badge.
    ------------------------------------------------------------------------- */
 const EXPERIENCE = [
   {
@@ -239,7 +241,12 @@ const EXPERIENCE = [
       "Reduced development rework by 40% through architectural planning and technical leadership.",
       "Working directly with company leadership on product strategy and roadmap execution.",
     ],
-    tech: ["Supabase:supabase/supabase-original", "PostgreSQL:postgresql/postgresql-original", "Docker:docker/docker-original", "Google Cloud:googlecloud/googlecloud-original", "GitHub:github/github-original"],
+    tech: [
+      "React:react/react-original", "JavaScript:javascript/javascript-original", "HTML:html5/html5-original", "CSS:css3/css3-original",
+      "Supabase:supabase/supabase-original", "PostgreSQL:postgresql/postgresql-original", "Docker:docker/docker-original", "Coolify:si:coolify",
+      "Google Cloud:googlecloud/googlecloud-original", "GitHub:github/github-original", "Blacksmith:Bs", "Figma:figma/figma-original",
+      "NovaMirror:NM", "Slack:slack/slack-original",
+    ],
   },
   {
     role: "Software Engineer",
@@ -254,9 +261,15 @@ const EXPERIENCE = [
       "Built Angaza's SMS channel: our own server connected to a TG200 GSM gateway, programmed with parenting content, sending automated AI replies to parents on feature phones in rural West Pokot. Field-tested it in Kapenguria.",
       "Contributed to website enhancements for the Communications Authority of Kenya, improving content accessibility and navigation by 40%.",
       "Supported website improvements for the Central Bank of Kenya, contributing to a 30% reduction in reported usability issues.",
+      "Managed IT inventory and assets with GLPI, and shipped WordPress/Elementor and React sites hosted on Hostinger and Coolify.",
       "Took part in stakeholder workshops and technical discussions, speeding up requirements gathering and delivery by 25%.",
     ],
-    tech: ["HTML:html5/html5-original", "CSS:css3/css3-original", "JavaScript:javascript/javascript-original", "GitHub:github/github-original"],
+    tech: [
+      "WordPress:wordpress/wordpress-plain", "Elementor:si:elementor", "PHP:php/php-original", "Hostinger:si:hostinger",
+      "React:react/react-original", "JavaScript:javascript/javascript-original", "HTML:html5/html5-original", "CSS:css3/css3-original",
+      "Figma:figma/figma-original", "GitHub:github/github-original", "Coolify:si:coolify", "Blacksmith:Bs",
+      "GLPI:GL", "Sophos:So", "Perforce:si:perforce", "NovaMirror:NM", "Slack:slack/slack-original",
+    ],
   },
   {
     role: "Freelance Software Engineer",
@@ -329,9 +342,12 @@ const TECH = [
   ["Django — Backend framework", "django/django-plain"],
   ["Django REST — APIs", "djangorest/djangorest-original"],
   ["Blazor — Frontend", "blazor/blazor-original"],
+  ["PHP — Backend", "php/php-original"],
+  ["WordPress — CMS", "wordpress/wordpress-plain"],
   ["PostgreSQL — Database", "postgresql/postgresql-original"],
   ["MySQL — Database", "mysql/mysql-original"],
   ["AWS — Cloud", "amazonwebservices/amazonwebservices-original"],
   ["GitHub — Version control", "github/github-original"],
   ["Figma — Design & planning", "figma/figma-original"],
+  ["Slack — Team communication", "slack/slack-original"],
 ];
