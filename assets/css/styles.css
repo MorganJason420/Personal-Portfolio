@@ -3042,3 +3042,247 @@ body.menu-open .mobile-menu a {
     display: none;
   }
 }
+
+/* real photo in the story sections */
+.story-photo.is-photo {
+  height: 640px;
+}
+
+.story-photo.is-photo img {
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+@media (max-width: 700px) {
+  .story-photo.is-photo {
+    height: 520px;
+  }
+}
+
+/* =========================================================================
+   PHONE FRAMES (Angaza) + IMPACT STORY
+   ========================================================================= */
+.theme-mint { background: #d5efe6; }
+
+.phone-pair {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone {
+  position: relative;
+  width: 190px;
+  aspect-ratio: 390 / 844;
+  border: 6px solid #121116;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 20px 20px 45px #0004;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  z-index: 2;
+  width: 54px;
+  height: 11px;
+  border-radius: 30px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.phone-1 {
+  transform: rotate(-10deg) translateX(30px);
+  z-index: 1;
+}
+
+.phone-2 {
+  transform: rotate(8deg) translate(-20px, 26px);
+  z-index: 2;
+}
+
+.project-card:hover .phone-1 {
+  transform: rotate(-4deg) translateX(10px) scale(1.03);
+}
+
+.project-card:hover .phone-2 {
+  transform: rotate(3deg) translate(0, 10px) scale(1.03);
+}
+
+.phone-badge {
+  position: absolute;
+  right: 18px;
+  top: 22px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #ffffffee;
+  color: #1f5b49;
+  font-size: 10px;
+  transform: rotate(6deg);
+  animation: float-badge 5s ease-in-out infinite;
+}
+
+.phone-badge .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.project-grid.single .phone {
+  width: 220px;
+}
+
+/* Impact story beside the card */
+.impact-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  margin-top: 10px;
+}
+
+.impact-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.impact-quote::before {
+  content: "“";
+  display: block;
+  font-size: 80px;
+  line-height: 0.6;
+  color: var(--accent-3);
+}
+
+.impact-copy p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #95969e;
+  margin-bottom: 18px;
+}
+
+.impact-copy strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.sms-flow {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  position: relative;
+}
+
+.sms-step {
+  position: relative;
+  padding: 26px;
+  border-radius: 20px;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  transition: transform 0.3s, background 0.3s;
+}
+
+.sms-step:hover {
+  transform: translateY(-8px) rotate(-1deg);
+  background: var(--ink-3);
+}
+
+.sms-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -16px;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  color: var(--accent-3);
+  font-size: 16px;
+  animation: nudge-x 1.6s ease-in-out infinite;
+}
+
+.sms-step .material-symbols-outlined {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 26px;
+  border-radius: 14px;
+  background: #d5efe6;
+  color: #1f5b49;
+  font-size: 24px;
+}
+
+.sms-step .eyebrow {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.sms-step h3 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.sms-step p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #93949c;
+}
+
+@keyframes float-badge {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@keyframes nudge-x {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 4px 0; }
+}
+
+@media (max-width: 1000px) {
+  .sms-flow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sms-step:nth-child(2)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .phone,
+  .project-grid.single .phone {
+    width: 130px;
+    border-width: 4px;
+    border-radius: 22px;
+  }
+
+  .impact-story,
+  .sms-flow {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .sms-step::after {
+    display: none;
+  }
+}

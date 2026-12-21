@@ -21,8 +21,11 @@ const SITE = {
 
 /* -------------------------------------------------------------------------
    PROJECTS
-   group:    "venture" (co-founded) | "collab" (collaborated websites)
-             | "personal" (built on my own). Sets the section on projects.html.
+   group:    "venture" (co-founded) | "impact" (social impact)
+             | "collab" (collaborated websites) | "personal" (built on my own).
+             Sets the section on projects.html.
+   phones:   [image, image] phone-sized screenshots shown in phone frames
+             instead of `image` (optional)
    role:     my role, shown on the card (e.g. "Co-founder & CTO")
    tag:      short label shown on the card (uppercase looks best)
    theme:    card background: "lavender" | "lime" | "ink" | "mist" | "peach"
@@ -49,16 +52,31 @@ const PROJECTS = [
     featured: true,
   },
   {
+    title: "Angaza Parenting Assistant",
+    group: "impact",
+    role: "Software Engineer · Digital Tailor Agency",
+    tag: "SOCIAL IMPACT · AI + SMS",
+    theme: "mint",
+    phones: ["Images/Projects/Angaza-language.webp", "Images/Projects/Angaza-chat.webp"],
+    alt: "Angaza on a phone: the language picker and the parenting chat",
+    badge: "SMS replies · no smartphone needed",
+    description:
+      "Childline Kenya's AI parenting assistant gives free, confidential positive-parenting guidance in English, Kiswahili, Pokot, French and German. For parents without smartphones or internet, we built automated AI replies over plain SMS.",
+    status: "Live · field-tested in West Pokot",
+    url: "https://angaza.childlinekenya.co.ke/",
+    featured: true,
+  },
+  {
     title: "Central Bank of Kenya",
     group: "collab",
-    role: "Software Engineer · Collaboration",
+    role: "Software Engineer · Digital Tailor Agency",
     tag: "CENTRAL BANKING",
     theme: "mist",
     image: "Images/Projects/CentralBankKenya.webp",
     imageSize: [960, 600],
     alt: "Central Bank of Kenya home page with exchange rates and Treasury bonds",
     description:
-      "The official website of the Central Bank of Kenya: monetary policy, daily exchange rates, Treasury bills and bonds, bank supervision and statistics.",
+      "The official website of the Central Bank of Kenya: monetary policy, daily exchange rates, Treasury bills and bonds, bank supervision and statistics. Supported website improvements that cut reported usability issues by 30%.",
     status: "Live · collaborated website",
     url: "https://centralbank.go.ke/",
     featured: true,
@@ -66,14 +84,14 @@ const PROJECTS = [
   {
     title: "Communications Authority of Kenya",
     group: "collab",
-    role: "Software Engineer · Collaboration",
+    role: "Software Engineer · Digital Tailor Agency",
     tag: "REGULATOR",
     theme: "lavender",
     image: "Images/Projects/CommunicationsAuthority.webp",
     imageSize: [960, 600],
     alt: "Communications Authority of Kenya home page: Building a sustainable digital society",
     description:
-      "The official website of Kenya's communications regulator, covering licensing, consumer protection, regulations, tenders and media.",
+      "The official website of Kenya's communications regulator, covering licensing, consumer protection, regulations, tenders and media. Contributed enhancements that improved content accessibility and navigation by 40%.",
     status: "Live · collaborated website",
     url: "https://ca.go.ke/",
     featured: true,
@@ -208,41 +226,62 @@ const ARTICLES = [
    ------------------------------------------------------------------------- */
 const EXPERIENCE = [
   {
-    role: "Software Consultant",
-    company: "Independent",
-    period: "Mar 2025 – Present",
+    role: "Co-founder & CTO",
+    company: "MarketPilot, Inc.",
+    period: "May 2026 – Present",
+    location: "Delaware, US · Remote from Nairobi",
+    icon: "rocket_launch",
+    points: [
+      "Leading the architecture, design and development of an AI-powered digital marketing platform.",
+      "Driving technical decisions across product development, infrastructure and implementation.",
+      "Managing the product lifecycle from concept through beta release.",
+      "Coordinated a global beta testing program, collecting feedback across multiple regions to improve quality and user experience.",
+      "Reduced development rework by 40% through architectural planning and technical leadership.",
+      "Working directly with company leadership on product strategy and roadmap execution.",
+    ],
+    tech: ["Supabase:supabase/supabase-original", "PostgreSQL:postgresql/postgresql-original", "Docker:docker/docker-original", "Google Cloud:googlecloud/googlecloud-original", "GitHub:github/github-original"],
+  },
+  {
+    role: "Software Engineer",
+    company: "Digital Tailor Agency Limited",
+    period: "Apr 2026 – Present",
+    location: "Nairobi, Kenya",
+    icon: "work",
+    points: [
+      "Promoted from Software Engineering Intern (Apr – May 2026) to Software Engineer within 2 months for strong technical performance and project contributions.",
+      "Developed and enhanced the Angaza Parenting Chatbot for Childline Kenya, contributing to a 70% increase in engagement with positive parenting resources.",
+      "Improved chatbot response accuracy and user experience, cutting repetitive user queries by 50%.",
+      "Built Angaza's SMS channel: our own server connected to a TG200 GSM gateway, programmed with parenting content, sending automated AI replies to parents on feature phones in rural West Pokot. Field-tested it in Kapenguria.",
+      "Contributed to website enhancements for the Communications Authority of Kenya, improving content accessibility and navigation by 40%.",
+      "Supported website improvements for the Central Bank of Kenya, contributing to a 30% reduction in reported usability issues.",
+      "Took part in stakeholder workshops and technical discussions, speeding up requirements gathering and delivery by 25%.",
+    ],
+    tech: ["HTML:html5/html5-original", "CSS:css3/css3-original", "JavaScript:javascript/javascript-original", "GitHub:github/github-original"],
+  },
+  {
+    role: "Freelance Software Engineer",
+    company: "Self-employed",
+    period: "Jan 2025 – Present",
     location: "Remote · Nairobi, Kenya",
     icon: "person_raised_hand",
     points: [
       "Built the frontend of a web-based point-of-sale app, making it easier to use, better looking and more accessible for small businesses.",
-      "Developed a trucker logistics platform that monitors goods in real time, improving security and trust for long-distance traders.",
-      "Implemented digital ELD (Electronic Logging Device) logs that drivers can update from any device.",
+      "Developed a trucker logistics platform that monitors goods in real time, with digital ELD logs drivers can update from any device.",
       "Delivered an estate payment system with Pesapal that replaced Excel record keeping and cut the treasurer's workload by over 80%.",
+      "Built and maintained a responsive admin dashboard with MudBlazor, working with designers on brand-aligned interfaces.",
     ],
-    tech: ["HTML:html5/html5-original", "CSS:css3/css3-original", "JavaScript:javascript/javascript-original", "React:react/react-original", "Node.js:nodejs/nodejs-original", "Python:python/python-original", "Django:django/django-plain", "PostgreSQL:postgresql/postgresql-original", "GitHub:github/github-original"],
+    tech: ["HTML:html5/html5-original", "CSS:css3/css3-original", "JavaScript:javascript/javascript-original", "React:react/react-original", "Python:python/python-original", "Django:django/django-plain", "Blazor:blazor/blazor-original", "PostgreSQL:postgresql/postgresql-original"],
   },
   {
-    role: "Frontend Developer",
-    company: "Independent Contracts",
-    period: "Aug 2025 – Jan 2026",
-    location: "Hybrid · Nairobi, Kenya",
-    icon: "dashboard",
-    points: [
-      "Worked with designers on interfaces that meet user needs and brand guidelines.",
-      "Built and maintained a responsive admin dashboard with MudBlazor.",
-    ],
-    tech: ["Blazor:blazor/blazor-original", "C#:csharp/csharp-original", "HTML:html5/html5-original", "CSS:css3/css3-original", "Figma:figma/figma-original", "GitHub:github/github-original"],
-  },
-  {
-    role: "Lead Software Developer",
+    role: "Lead Software Engineer",
     company: "Lobster Kreatives",
-    period: "Jan 2024 – Jan 2025",
-    location: "On-site · Nairobi, Kenya",
-    icon: "work",
+    period: "Jan 2024 – Dec 2024",
+    location: "Nairobi, Kenya",
+    icon: "workspace_premium",
     points: [
       "Led the design and build of a new company website, improving user management and performance by 50%.",
       "Implemented secure authentication, reducing unauthorized access and protecting user data.",
-      "Designed an e-commerce platform that increased online sales by 35%.",
+      "Designed an e-commerce platform that increased online sales by 25%.",
       "Cut page load times by 3 seconds and integrated the Google Maps API for location-based services.",
     ],
     tech: ["HTML:html5/html5-original", "CSS:css3/css3-original", "Tailwind:tailwindcss/tailwindcss-original", "JavaScript:javascript/javascript-original", "Python:python/python-original", "Django:django/django-plain"],
@@ -251,7 +290,7 @@ const EXPERIENCE = [
     role: "Frontend Developer · Open Source",
     company: "Elewa",
     period: "Sep 2023 – Nov 2023",
-    location: "On-site · Nairobi, Kenya",
+    location: "Nairobi, Kenya",
     icon: "diversity_3",
     points: [
       "Helped modernize Elewa's website as part of an open-source initiative.",
@@ -263,13 +302,13 @@ const EXPERIENCE = [
   {
     role: "Junior Software Developer (Trainee)",
     company: "Moringa School",
-    period: "Feb 2023 – Aug 2023",
-    location: "Hybrid · Nairobi, Kenya",
+    period: "Mar 2023 – Aug 2023",
+    location: "Nairobi, Kenya",
     icon: "terminal",
     points: [
-      "Completed intensive full-stack training in Python (Flask), JavaScript (React) and databases.",
-      "Built three complete web applications, including a news-reporting platform.",
-      "Built and deployed apps with RESTful APIs, speeding up data exchange between frontend and backend.",
+      "Completed intensive full-stack training in Python (Flask), JavaScript (React) and databases, building three complete web apps including a news-reporting platform.",
+      "Built and deployed two apps with RESTful APIs, speeding up data exchange between frontend and backend.",
+      "Worked with mentors on task-management apps, following best practices with maintainable, well-documented code.",
     ],
     tech: ["HTML:html5/html5-original", "CSS:css3/css3-original", "JavaScript:javascript/javascript-original", "React:react/react-original", "Python:python/python-original", "Flask:flask/flask-original", "PostgreSQL:postgresql/postgresql-original"],
   },

@@ -210,7 +210,12 @@ function scrollLinkedCards() {
 
 /* ---------- Renderers ---------- */
 function projectCard(p) {
-  const art = p.image
+  const art = p.phones
+    ? `<div class="phone-pair" role="img" aria-label="${esc(p.alt || p.title)}">
+         ${p.phones.map((src, i) => `<div class="phone phone-${i + 1}"><span class="phone-notch"></span><img src="${esc(src)}" alt="" loading="lazy" width="390" height="844"></div>`).join("")}
+         ${p.badge ? `<span class="phone-badge"><span class="material-symbols-outlined" aria-hidden="true">sms</span>${esc(p.badge)}</span>` : ""}
+       </div>`
+    : p.image
     ? `<img class="product-screenshot" src="${esc(p.image)}" alt="${esc(p.alt || p.title)}" loading="lazy" width="${(p.imageSize || [960, 481])[0]}" height="${(p.imageSize || [960, 481])[1]}">`
     : `<div class="project-graphic">
          <span>${esc(p.graphic?.kicker || "")}</span>
