@@ -12,6 +12,7 @@ const SITE = {
   location: "Nairobi, Kenya",
   email: "morgan420jason@gmail.com",
   cv: "assets/docs/Morgan-Otieno-CV.pdf",
+  blog: "https://420morganjason.hashnode.dev/",
   socials: {
     github: "https://github.com/MorganJason420",
     linkedin: "https://www.linkedin.com/in/morganjason",
@@ -151,62 +152,52 @@ const PROJECTS = [
 ];
 
 /* -------------------------------------------------------------------------
-   ARTICLES
-   The entries marked `sample: true` are placeholders so you can see the
-   layout. They show a "Sample" badge. Replace them with your real articles
-   (title, excerpt, topic, date, read time and the link to where it lives)
-   and delete the `sample` line.
+   ARTICLES (from https://420morganjason.hashnode.dev/)
+   To add one: copy an entry, paste it at the top and edit it.
+   topic:   used by the filter buttons on the articles page
+   cover:   cover image (optional). Save it in Images/Articles/
+   The newest article (by date) is shown as the big featured card.
    ------------------------------------------------------------------------- */
 const ARTICLES = [
   {
-    title: "What a trucker tracking app taught me about real-time data",
+    title: "From Login to Live: Debugging a Django + Reflux Deployment, One Error at a Time",
     excerpt:
-      "Location pings, flaky networks and drivers who need the app to just work. Notes from building live goods tracking.",
-    topic: "Engineering",
-    date: "2026-11-20",
-    readTime: "7 min read",
-    url: "#",
-    sample: true,
+      "How one login button took me through Python environments, Git branches, Neon PostgreSQL, CSRF cookies and an empty production database.",
+    topic: "Deployment",
+    date: "2026-12-06",
+    readTime: "9 min read",
+    cover: "Images/Articles/django-reflux-deployment.webp",
+    url: "https://420morganjason.hashnode.dev/from-login-to-live-debugging-a-django-reflux-deployment-one-error-at-a-time",
   },
   {
-    title: "From trainee to lead in a year",
+    title: "Leaving the Landlord: How I Moved Our App Off Lovable and Built Our Own CI/CD Pipeline",
     excerpt:
-      "The habits that moved me from Moringa School to leading a company website rebuild.",
-    topic: "Career",
-    date: "2026-10-02",
-    readTime: "5 min read",
-    url: "#",
-    sample: true,
+      "A plain-English guide to self-hosting with Coolify, Supabase and GitHub, with the 11 mistakes that will save you hours.",
+    topic: "Deployment",
+    date: "2026-11-15",
+    readTime: "9 min read",
+    cover: "Images/Articles/leaving-lovable-ci-cd.webp",
+    url: "https://420morganjason.hashnode.dev/leaving-the-landlord-how-i-moved-our-app-off-lovable-and-built-our-own-ci-cd-pipeline",
   },
   {
-    title: "Choosing tools for fit, not hype",
+    title: "The Complete Field Guide to Passing Meta App Review",
     excerpt:
-      "How I decide between Flask and Django, or plain CSS and Tailwind, on a real client project.",
-    topic: "Craft",
-    date: "2026-08-14",
+      "A step-by-step guide to passing Meta App Review: screencast rules, a submission notes template, and the real reasons permissions get denied.",
+    topic: "API approvals",
+    date: "2026-09-06",
+    readTime: "16 min read",
+    cover: "Images/Articles/meta-app-review.webp",
+    url: "https://420morganjason.hashnode.dev/the-complete-field-guide-to-passing-meta-app-review",
+  },
+  {
+    title: "I Needed a Google API: Here's How I Applied and Got Approved",
+    excerpt:
+      "How I got Google API access approved for MarketPilot AI: the application, the review and what got it over the line.",
+    topic: "API approvals",
+    date: "2026-08-29",
     readTime: "6 min read",
-    url: "#",
-    sample: true,
-  },
-  {
-    title: "Replacing an estate's Excel sheet with a payments app",
-    excerpt:
-      "Pesapal, downloadable reports and an 80% lighter workload for the treasurer.",
-    topic: "Engineering",
-    date: "2026-06-30",
-    readTime: "8 min read",
-    url: "#",
-    sample: true,
-  },
-  {
-    title: "Calisthenics and code: the same muscle",
-    excerpt:
-      "Progressions, consistency and showing up on the days it's hard.",
-    topic: "Life",
-    date: "2026-05-11",
-    readTime: "4 min read",
-    url: "#",
-    sample: true,
+    cover: "Images/Articles/google-api-approval.webp",
+    url: "https://420morganjason.hashnode.dev/i-needed-a-google-api-here-s-how-i-applied-and-got-approved",
   },
 ];
 

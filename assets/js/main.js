@@ -92,6 +92,7 @@ function buildChrome() {
       <div class="footer-mid">
         <a href="${SITE.socials.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="${SITE.socials.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="${SITE.blog}" target="_blank" rel="noopener noreferrer">Blog</a>
         <a href="mailto:${SITE.email}">Email</a>
         <a href="${SITE.cv}" download>Download CV</a>
       </div>
@@ -328,8 +329,8 @@ function renderArticleCards() {
       .slice(0, limit)
       .map(
         (a, i) => `
-        <a class="article-card" ${articleTarget(a)} data-reveal style="--reveal-delay:${i * 0.1}s">
-          <span class="num">${pad(i + 1)}</span>
+        <a class="article-card${a.cover ? " has-cover" : ""}" ${articleTarget(a)} data-reveal style="--reveal-delay:${i * 0.1}s">
+          ${a.cover ? `<div class="article-thumb"><img src="${esc(a.cover)}" alt="" loading="lazy"><span class="num">${pad(i + 1)}</span></div>` : `<span class="num">${pad(i + 1)}</span>`}
           <h3>${esc(a.title)}${sampleBadge(a)}</h3>
           <p>${esc(a.excerpt)}</p>
           <div class="article-meta"><span>${esc(a.topic)}</span><span>${esc(a.readTime)}</span></div>
@@ -364,7 +365,8 @@ function renderArticlesPage() {
     const half = Math.ceil(words.length / 2);
     feature.innerHTML = `
       <a class="article-feature" ${articleTarget(first)} data-reveal>
-        <div class="article-cover">
+        <div class="article-cover${first.cover ? " has-image" : ""}">
+          ${first.cover ? `<img src="${esc(first.cover)}" alt="" loading="lazy">` : ""}
           <span class="big-num" aria-hidden="true">01</span>
           <p class="cover-word">Latest<em>${esc(first.topic)}.</em></p>
         </div>
@@ -380,6 +382,7 @@ function renderArticlesPage() {
         (a, i) => `
         <a class="article-row" ${articleTarget(a)} data-reveal>
           <span class="num">${pad(i + 2)}</span>
+          <span class="row-thumb">${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : ""}</span>
           <div><h3>${esc(a.title)}${sampleBadge(a)}</h3><p>${esc(a.excerpt)}</p></div>
           <div class="row-meta"><strong>${esc(a.topic)}</strong>${fmtDate(a.date)} · ${esc(a.readTime)}</div>
           <span class="read-link">${icon("arrow")}</span>
@@ -435,6 +438,11 @@ function fillSiteValues() {
   });
   document.querySelectorAll("[data-email-text]").forEach((s) => (s.textContent = SITE.email));
   document.querySelectorAll("[data-cv-link]").forEach((a) => (a.href = SITE.cv));
+  document.querySelectorAll("[data-blog-link]").forEach((a) => {
+    a.href = SITE.blog;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  });
   document.querySelectorAll("[data-social]").forEach((a) => (a.href = SITE.socials[a.dataset.social]));
 }
 

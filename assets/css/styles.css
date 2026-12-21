@@ -2934,3 +2934,111 @@ body.menu-open .mobile-menu a {
     padding: 22px;
   }
 }
+
+/* =========================================================================
+   ARTICLE COVERS
+   ========================================================================= */
+.article-card.has-cover {
+  padding: 14px 14px 26px;
+}
+
+.article-card.has-cover > :not(.article-thumb) {
+  margin-left: 14px;
+  margin-right: 14px;
+}
+
+.article-thumb {
+  position: relative;
+  aspect-ratio: 1.9;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  background: var(--ink-3);
+}
+
+.article-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.article-card:hover .article-thumb img {
+  transform: scale(1.06);
+}
+
+.article-thumb .num {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  margin: 0;
+  padding: 2px 12px 4px;
+  border-radius: 20px;
+  background: #111214cc;
+  backdrop-filter: blur(6px);
+  font-size: 22px;
+}
+
+.article-cover.has-image {
+  padding: 0;
+  background: #0b0b0d;
+}
+
+.article-cover.has-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.article-feature:hover .article-cover.has-image img {
+  transform: scale(1.05);
+}
+
+.article-cover.has-image .big-num,
+.article-cover.has-image .cover-word {
+  display: none;
+}
+
+.article-row {
+  grid-template-columns: 70px 150px 1fr 160px 30px;
+}
+
+.row-thumb {
+  display: block;
+  aspect-ratio: 1.6;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ink-3);
+}
+
+.row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.article-row:hover .row-thumb img {
+  transform: scale(1.08);
+}
+
+@media (max-width: 1000px) {
+  .article-row {
+    grid-template-columns: 50px 120px 1fr 30px;
+  }
+}
+
+@media (max-width: 700px) {
+  .article-row {
+    grid-template-columns: 40px 1fr;
+  }
+
+  .row-thumb {
+    display: none;
+  }
+}
