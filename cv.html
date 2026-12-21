@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV | Morgan Jason Otieno</title>
+    <meta name="description" content="The CV of Morgan Jason Otieno, full-stack software engineer. Read it online or download the PDF." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body data-page="cv" id="top">
+    <a class="skip-link" href="#cv">Skip to content</a>
+
+    <main>
+      <section class="page-hero">
+        <header data-site-header></header>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Curriculum vitae</p>
+          <h1 data-split>The short version.<br /><em>Read it or keep it.</em></h1>
+          <p class="hero-description">Everything on one page. Download the PDF for your records or print it straight from here.</p>
+          <div class="cv-actions">
+            <a class="pill dark" data-cv-link download="Morgan-Otieno-CV.pdf"><span data-icon="download"></span> Download PDF</a>
+            <button class="pill light" type="button" onclick="window.print()"><span data-icon="print"></span> Print</button>
+          </div>
+        </div>
+        <img class="page-sticker" src="assets/img/portrait-burst.webp" alt="" width="766" height="597" />
+        <a class="scroll-note" href="#cv"><span data-icon="down"></span> Read online</a>
+      </section>
+
+      <section id="cv" class="section">
+        <article class="cv-sheet" data-reveal>
+          <header class="cv-head">
+            <h2>Morgan Otieno<em>Software Engineer</em></h2>
+            <div class="cv-contact">
+              <a data-email><span data-email-text></span></a><br />
+              <a data-social="github" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+              <a data-social="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a><br />
+              Nairobi, Kenya
+            </div>
+          </header>
+
+          <section class="cv-block">
+            <h3>SUMMARY</h3>
+            <p>
+              A motivated software engineer with hands-on experience in full-stack development and delivering user-focused digital solutions. With a strong foundation in modern web technologies, I focus on innovation, performance and user-centered design.
+            </p>
+          </section>
+
+          <section class="cv-block">
+            <h3>TECHNICAL SKILLS</h3>
+            <div class="cv-skills">
+              <span>JavaScript</span><span>React</span><span>Node.js</span><span>Python</span><span>Flask</span><span>Django</span><span>GeoDjango</span><span>PostgreSQL</span><span>SQL & NoSQL</span><span>MudBlazor</span><span>GitHub</span><span>AWS Cloud Practitioner</span><span>Technical writing</span>
+            </div>
+          </section>
+
+          <section class="cv-block">
+            <h3>EXPERIENCE</h3>
+            <div data-cv-experience></div>
+          </section>
+
+          <section class="cv-block">
+            <h3>EDUCATION</h3>
+            <div class="cv-job">
+              <div class="cv-job-top">
+                <div><h4>Full-stack Software Engineering</h4><p class="where">Moringa School</p></div>
+                <p class="when">Nairobi, Kenya</p>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <div class="section-cta no-print" data-reveal>
+          <a class="pill light-on-dark" data-cv-link download="Morgan-Otieno-CV.pdf"><span data-icon="download"></span> Download the PDF</a>
+        </div>
+      </section>
+    </main>
+
+    <footer data-site-footer></footer>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
