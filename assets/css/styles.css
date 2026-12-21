@@ -2898,3 +2898,39 @@ body.menu-open .mobile-menu a {
   left: 50%;
   translate: -50% 0;
 }
+
+/* project role line ("Co-founder & CTO", "Collaboration") */
+.project-details p.project-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border-radius: 30px;
+  border: 1px solid #ffffff22;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-3);
+}
+
+/* a section with a single project shows it full width */
+.project-grid.single {
+  grid-template-columns: 1fr;
+}
+
+.project-grid.single .project-art {
+  height: 560px;
+  padding: 40px;
+}
+
+.project-grid.single .project-details p {
+  max-width: 620px;
+}
+
+@media (max-width: 700px) {
+  .project-grid.single .project-art {
+    height: 340px;
+    padding: 22px;
+  }
+}

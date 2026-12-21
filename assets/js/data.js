@@ -20,16 +20,81 @@ const SITE = {
 
 /* -------------------------------------------------------------------------
    PROJECTS
+   group:    "venture" (co-founded) | "collab" (collaborated websites)
+             | "personal" (built on my own). Sets the section on projects.html.
+   role:     my role, shown on the card (e.g. "Co-founder & CTO")
    tag:      short label shown on the card (uppercase looks best)
    theme:    card background: "lavender" | "lime" | "ink" | "mist" | "peach"
    image:    screenshot path. Leave out to show a typographic card instead
              (fill in `graphic` for that).
+   imageSize:[width, height] of the screenshot (default 960 x 481)
    status:   the small line under the description
    featured: true = also shown on the home page (first 4 featured are used)
    ------------------------------------------------------------------------- */
 const PROJECTS = [
   {
+    title: "MarketPilot AI",
+    group: "venture",
+    role: "Co-founder & CTO",
+    tag: "AI MARKETING PLATFORM",
+    theme: "peach",
+    image: "Images/Projects/MarketPilot.webp",
+    imageSize: [960, 600],
+    alt: "MarketPilot AI home page: The Agentic Platform for Digital Teams & Agencies",
+    description:
+      "The agentic marketing platform for digital teams and agencies. An AI Marketing Director plans the work across every brand and client, and the team approves anything it publishes or spends.",
+    status: "Live · co-founded, I lead the technology",
+    url: "https://marketpilot.io/",
+    featured: true,
+  },
+  {
+    title: "Central Bank of Kenya",
+    group: "collab",
+    role: "Software Engineer · Collaboration",
+    tag: "CENTRAL BANKING",
+    theme: "mist",
+    image: "Images/Projects/CentralBankKenya.webp",
+    imageSize: [960, 600],
+    alt: "Central Bank of Kenya home page with exchange rates and Treasury bonds",
+    description:
+      "The official website of the Central Bank of Kenya: monetary policy, daily exchange rates, Treasury bills and bonds, bank supervision and statistics.",
+    status: "Live · collaborated website",
+    url: "https://centralbank.go.ke/",
+    featured: true,
+  },
+  {
+    title: "Communications Authority of Kenya",
+    group: "collab",
+    role: "Software Engineer · Collaboration",
+    tag: "REGULATOR",
+    theme: "lavender",
+    image: "Images/Projects/CommunicationsAuthority.webp",
+    imageSize: [960, 600],
+    alt: "Communications Authority of Kenya home page: Building a sustainable digital society",
+    description:
+      "The official website of Kenya's communications regulator, covering licensing, consumer protection, regulations, tenders and media.",
+    status: "Live · collaborated website",
+    url: "https://ca.go.ke/",
+    featured: true,
+  },
+  {
+    title: "Garment International Foundation",
+    group: "collab",
+    role: "Collaboration",
+    tag: "NONPROFIT",
+    theme: "lime",
+    image: "Images/Projects/GarmentInternational.webp",
+    imageSize: [960, 600],
+    alt: "Garment International Foundation home page: Restoring dignity. Transforming lives. Inspiring hope.",
+    description:
+      "A humanitarian organisation serving children, young people, women, families and communities across Kenya. Donations, programmes and volunteering in one place.",
+    status: "Live · collaborated website",
+    url: "https://garmentinternationalfoundation.com/",
+    featured: true,
+  },
+  {
     title: "IReporter",
+    group: "personal",
     tag: "CIVIC TECH",
     theme: "lavender",
     image: "Images/Projects/Ireporter.webp",
@@ -38,10 +103,11 @@ const PROJECTS = [
       "Report corruption and community issues, then follow each report until something is done about it.",
     status: "Live · explore the project",
     url: "https://ireporter-full-app.onrender.com/",
-    featured: true,
+    featured: false,
   },
   {
     title: "PrimeRide Connect",
+    group: "personal",
     tag: "MOBILITY",
     theme: "lime",
     image: "Images/Projects/PrimerideConnect.webp",
@@ -50,10 +116,11 @@ const PROJECTS = [
       "Book rides or hire premium vehicles by distance, by the hour or at a flat rate.",
     status: "Live · explore the project",
     url: "https://primeride-connect-project.vercel.app/",
-    featured: true,
+    featured: false,
   },
   {
     title: "Let's Connect",
+    group: "personal",
     tag: "SOCIAL",
     theme: "ink",
     image: "Images/Projects/Letsconnect.webp",
@@ -62,10 +129,11 @@ const PROJECTS = [
       "A modern dating platform that helps people meet, match and build real connections.",
     status: "Live · explore the project",
     url: "https://let-s-connect.vercel.app/",
-    featured: true,
+    featured: false,
   },
   {
     title: "Reliant Carriers",
+    group: "personal",
     tag: "LOGISTICS",
     theme: "mist",
     graphic: {
@@ -78,7 +146,7 @@ const PROJECTS = [
       "A logistics platform for trucks, trips and cargo, with real-time tracking and digital driver logs that work from any device.",
     status: "In development · coming soon",
     url: "",
-    featured: true,
+    featured: false,
   },
 ];
 

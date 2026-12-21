@@ -210,7 +210,7 @@ function scrollLinkedCards() {
 /* ---------- Renderers ---------- */
 function projectCard(p) {
   const art = p.image
-    ? `<img class="product-screenshot" src="${esc(p.image)}" alt="${esc(p.alt || p.title)}" loading="lazy" width="960" height="481">`
+    ? `<img class="product-screenshot" src="${esc(p.image)}" alt="${esc(p.alt || p.title)}" loading="lazy" width="${(p.imageSize || [960, 481])[0]}" height="${(p.imageSize || [960, 481])[1]}">`
     : `<div class="project-graphic">
          <span>${esc(p.graphic?.kicker || "")}</span>
          <h4>${esc(p.graphic?.line || p.title)}<em>${esc(p.graphic?.em || "")}</em></h4>
@@ -223,6 +223,7 @@ function projectCard(p) {
       <span class="art-tag">${esc(p.tag)} ${p.url ? icon("arrow") : ""}</span>
     </div>
     <div class="project-details">
+      ${p.role ? `<p class="project-role">${esc(p.role)}</p>` : ""}
       <div class="project-title"><h3>${esc(p.title)}</h3>${p.url ? icon("arrow") : ""}</div>
       <p>${esc(p.description)}</p>
       <span class="project-status${building ? " is-building" : ""}"><i></i> ${esc(p.status || "")}</span>
@@ -235,7 +236,10 @@ function projectCard(p) {
 function renderProjects() {
   document.querySelectorAll("[data-projects]").forEach((el) => {
     const limit = Number(el.dataset.limit) || Infinity;
-    const list = (el.dataset.projects === "featured" ? PROJECTS.filter((p) => p.featured) : PROJECTS).slice(0, limit);
+    const want = el.dataset.projects;
+    const list = PROJECTS.filter((p) =>
+      want === "featured" ? p.featured : want === "all" ? true : (p.group || "personal") === want
+    ).slice(0, limit);
     el.innerHTML = list.map(projectCard).join("");
   });
 }
