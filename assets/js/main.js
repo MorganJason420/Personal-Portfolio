@@ -40,12 +40,12 @@ const DEVICON = (path) => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/i
 
 /* ---------- Header, mobile menu and footer ---------- */
 const NAV = [
-  ["index.html", "Home", "home"],
-  ["about.html", "My story", "about"],
-  ["projects.html", "Projects", "projects"],
-  ["experience.html", "Experience", "experience"],
-  ["articles.html", "Articles", "articles"],
-  ["cv.html", "CV", "cv"],
+  ["/", "Home", "home"],
+  ["/about", "My story", "about"],
+  ["/projects", "Projects", "projects"],
+  ["/experience", "Experience", "experience"],
+  ["/articles", "Articles", "articles"],
+  ["/cv", "CV", "cv"],
 ];
 
 function buildChrome() {
@@ -57,10 +57,10 @@ function buildChrome() {
   if (header) {
     header.classList.add("header");
     header.innerHTML = `
-      <a class="logo" href="index.html" aria-label="${esc(SITE.name)}, home">${esc(SITE.shortName)}<sup>KE</sup></a>
+      <a class="logo" href="/" aria-label="${esc(SITE.name)}, home">${esc(SITE.shortName)}<sup>KE</sup></a>
       <nav aria-label="Main">${links}</nav>
       <div class="header-actions">
-        <a class="pill dark" href="contact.html"${current("contact")}>Let's talk ${icon("arrow")}</a>
+        <a class="pill dark" href="/contact"${current("contact")}>Let's talk ${icon("arrow")}</a>
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span><span></span><span></span>
         </button>
@@ -69,7 +69,7 @@ function buildChrome() {
     const menu = document.createElement("div");
     menu.className = "mobile-menu";
     menu.id = "mobile-menu";
-    menu.innerHTML = `${links}<a href="contact.html"${current("contact")}>Let's talk</a><small>${esc(SITE.location)} · ${esc(SITE.email)}</small>`;
+    menu.innerHTML = `${links}<a href="/contact"${current("contact")}>Let's talk</a><small>${esc(SITE.location)} · ${esc(SITE.email)}</small>`;
     document.body.appendChild(menu);
     menu.querySelectorAll("a").forEach((a, i) => (a.style.transitionDelay = `${0.1 + i * 0.05}s`));
 
@@ -88,7 +88,7 @@ function buildChrome() {
   if (footer) {
     footer.classList.add("site-footer");
     footer.innerHTML = `
-      <a class="logo" href="index.html">${esc(SITE.shortName)}<sup>KE</sup></a>
+      <a class="logo" href="/">${esc(SITE.shortName)}<sup>KE</sup></a>
       <div class="footer-mid">
         <a href="${SITE.socials.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="${SITE.socials.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -314,7 +314,7 @@ function renderExperience() {
   document.querySelectorAll("[data-path]").forEach((el) => {
     el.innerHTML = EXPERIENCE.map(
       (job) => `
-      <a class="path-row" href="experience.html" data-reveal>
+      <a class="path-row" href="/experience" data-reveal>
         <span class="period">${esc(job.period)}</span>
         <div><h3>${esc(job.role)}</h3><span class="company">${esc(job.company)} · ${esc(job.location)}</span></div>
         ${icon("arrow")}
@@ -328,7 +328,7 @@ const fmtDate = (d) =>
 const pad = (n) => String(n).padStart(2, "0");
 const sampleBadge = (a) => (a.sample ? ' <span class="sample-badge">Sample</span>' : "");
 const articleTarget = (a) =>
-  a.url && a.url !== "#" ? `href="${esc(a.url)}" target="_blank" rel="noopener noreferrer"` : 'href="articles.html"';
+  a.url && a.url !== "#" ? `href="${esc(a.url)}" target="_blank" rel="noopener noreferrer"` : 'href="/articles"';
 
 function sortedArticles() {
   return [...ARTICLES].sort((a, b) => (a.date < b.date ? 1 : -1));
